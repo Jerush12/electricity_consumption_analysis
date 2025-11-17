@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Task 2 — Forecasting</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="page">
+    <a class="back" href="index.html">← Back</a>
+    <h1>Task 2 — Forecasting (1-hour ahead)</h1>
+    <p class="muted">Sliding-window forecasting (previous 24 hours → next hour). Baseline: RandomForest.</p>
+
+    <section class="grid">
+      <div id="forecast-figure" class="figure card-figure">Loading forecast plot...</div>
+    </section>
+
+    <section class="panel">
+      <h2>Forecast predictions (sample)</h2>
+      <div id="forecast-table">Loading predictions...</div>
+    </section>
+
+    <footer><small class="muted">Model files are saved under <code>outputs/tables/</code>.</small></footer>
+  </div>
+
+<script src="common.js"></script>
+<script>
+const FORECAST_IMG = '../outputs/figures/forecast_actual_vs_pred.png';
+const FORECAST_CSV = '../outputs/tables/forecast_predictions.csv';
+
+loadFigureInto('forecast-figure', FORECAST_IMG, 'Actual vs Predicted Global_active_power (RF)');
+loadCSVIntoTable(FORECAST_CSV, 'forecast-table');
+</script>
+</body>
+</html>

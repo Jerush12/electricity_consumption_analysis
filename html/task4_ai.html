@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Task 4 — Consumption Category Generator</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="page">
+    <a class="back" href="index.html">← Back</a>
+    <h1>Task 4 — Simple Consumption Category Generator</h1>
+    <p class="muted">Assigns Low / Medium / High usage based on predicted Global_active_power and returns a short rule-based suggestion.</p>
+
+    <section class="panel">
+      <label>Predicted Global_active_power (kW):</label>
+      <div class="row">
+        <input id="pred-input" type="number" step="0.001" placeholder="e.g. 1.234"/>
+        <button id="classify-btn">Assign Category</button>
+        <button id="last-btn">Use last RF prediction</button>
+      </div>
+      <div class="result" id="ai-result">
+        <div id="assigned"><strong>Category:</strong> —</div>
+        <div id="suggestion"><strong>Suggestion:</strong> —</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Example output</h2>
+      <pre id="example-output" class="example">Run the classifier to see an example JSON output here.</pre>
+    </section>
+
+    <footer><small class="muted">Thresholds are computed from historical hourly averages if available. Fallback: Low ≤ 0.5 kW, Medium ≤ 2.0 kW.</small></footer>
+  </div>
+
+<script src="common.js"></script>
+<script>
+const FORECAST_CSV = '../outputs/tables/forecast_predictions.csv';
+const HOURLY_AVG_CSV = '../outputs/tables/hourly_avg.csv';
+
+// default thresholds
+let thresholds = {low:0.5, med:2.0};
+
+// attempt to compute thresholds from hourly_avg.csv percentiles
+computeThresholdsFromHourly(HOURLY_AVG_CSV).then(th => { if(th) thresholds = th; });
+
+// classify logic
+function assignCategory(val){
+  if(val <= thresholds.low) return 'Low Usage';
+  if(val <= thresholds.med) return 'Medium Usage';
+  return 'High Usage';
+}
+function suggestion(cat){
+  const map = {
+    'Low Usage': 'Low usage: no action needed.',
+    'Medium Usage': 'Medium usage: avoid running heavy devices at same time.',
+    'High Usage': 'High usage: check for faulty devices, shift loads to off-peak.'
+  };
+  return map[cat];
+}
+
+document.getElementById('classify-btn').addEventListener('click', ()=>{
+  const v = parseFloat(document.getElementById('pred-input').value);
+  if(isNaN(v)){ alert('Enter predicted numeric value'); return; }
+  const cat = assignCategory(v);
+  document.getElementById('assigned').innerHTML = '<strong>Category:</strong> ' + cat;
+  document.getElementById('suggestion').innerHTML = '<strong>Suggestion:</strong> ' + suggestion(cat);
+  document.getElementById('example-output').textContent = JSON.stringify({predicted_value:+v.toFixed(3), category:cat, suggestion:suggestion(cat)}, null, 2);
+});
+
+// use last RF prediction from forecast CSV
+document.getElementById('last-btn').addEventListener('click', ()=>{
+  fetch(FORECAST_CSV).then(r=>r.ok? r.text(): Promise.reject()).then(txt=>{
+    const lines = txt.trim().split(/\r?\n/);
+    if(lines.length<2) { alert('No forecast rows'); return; }
+    const header = lines[0].split(',');
+    const last = lines[lines.length-1].split(',');
+    let idx = header.indexOf('pred_rf'); if(idx<0) idx = header.indexOf('Pred_RF'); if(idx<0) idx = header.indexOf('pred');
+    if(idx<0){ alert('pred_rf column not found'); return; }
+    const val = parseFloat(last[idx]);
+    if(isNaN(val)){ alert('Prediction NaN'); return; }
+    document.getElementById('pred-input').value = val;
+    document.getElementById('classify-btn').click();
+  }).catch(()=> alert('Could not load forecast CSV. Serve via HTTP and ensure file exists.'));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Task 1 — EDA</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="page">
+    <a class="back" href="index.html">← Back</a>
+    <h1>Task 1 — Exploratory Data Analysis (EDA)</h1>
+    <p class="muted">Time-series trend of <code>Global_active_power</code>, missing/abnormal reading detection and hourly/weekday patterns.</p>
+
+    <section class="grid">
+      <div id="ts-figure" class="figure card-figure">Loading time-series...</div>
+      <div id="hour-figure" class="figure card-figure">Loading hourly pattern...</div>
+      <div id="heat-figure" class="figure card-figure">Loading heatmap...</div>
+    </section>
+
+    <section class="panel">
+      <h2>Abnormal readings (sample)</h2>
+      <div id="abnorm-table">Loading table...</div>
+    </section>
+
+    <footer><small class="muted">If images or tables don't load, serve with a local HTTP server.</small></footer>
+  </div>
+
+<script src="common.js"></script>
+<script>
+/* Task 1 - image and table paths (relative from html/) */
+const TS_IMG = '../outputs/figures/time_series_global_active_power.png';
+const HOUR_IMG = '../outputs/figures/hourly_pattern.png';
+const HEAT_IMG = '../outputs/figures/hourday_heatmap.png';
+const ABNORM_CSV = '../outputs/tables/abnormal_readings.csv';
+
+loadFigureInto('ts-figure', TS_IMG, 'Time-series of Global_active_power (missing & abnormal)');
+loadFigureInto('hour-figure', HOUR_IMG, 'Average hourly Global_active_power');
+loadFigureInto('heat-figure', HEAT_IMG, 'Hour vs Weekday heatmap');
+loadCSVIntoTable(ABNORM_CSV, 'abnorm-table');
+</script>
+</body>
+</html>

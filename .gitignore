@@ -1,0 +1,10 @@
+﻿# Ignore local & heavy files
+data/
+*.zip
+*.tar.gz
+venv/
+.venv/
+__pycache__/
+outputs/tables/
+outputs/models/
+*.sqlite

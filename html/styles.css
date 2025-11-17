@@ -1,0 +1,61 @@
+/* styles.css — creative, modern, with hover & subtle animations */
+:root{
+  --bg:#0f1724; --card:#0b1220; --accent:#7c5cff; --accent-2:#00d4ff;
+  --muted:#9aa6bd; --glass: rgba(255,255,255,0.03);
+  --radius:14px;
+  --maxw:1100px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:
+  radial-gradient(1200px 600px at 10% 10%, rgba(124,92,255,0.08), transparent 10%),
+  radial-gradient(800px 400px at 90% 90%, rgba(0,212,255,0.03), transparent 10%),
+  var(--bg); font-family:Inter,system-ui,Segoe UI,Roboto,Arial;color:#e6eef8}
+a{color:var(--accent)}
+.site, .page{max-width:var(--maxw);margin:28px auto;padding:20px}
+.site-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.brand h1{margin:0;font-size:22px;letter-spacing:0.2px}
+.tag{color:var(--muted);margin-top:4px;font-size:13px}
+.nav{display:flex;gap:8px}
+.nav-link{padding:8px 12px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.03);text-decoration:none;color:var(--muted);transition:all .22s}
+.nav-link:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,0.6);color:#fff;border-color:rgba(124,92,255,0.45)}
+
+.hero{padding:26px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:18px;border:1px solid rgba(255,255,255,0.03);backdrop-filter: blur(6px)}
+.hero h2{margin:0;font-size:18px}
+.lead{color:var(--muted);margin-top:8px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.card{display:block;background:linear-gradient(180deg,rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:12px;text-decoration:none;color:#e9f0ff;border:1px solid rgba(255,255,255,0.03);transition: transform .28s ease, box-shadow .28s}
+.card:hover{transform:translateY(-8px) rotate(-0.2deg);box-shadow:0 20px 40px rgba(7,9,25,0.6)}
+.card-media{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:white;margin-bottom:10px}
+
+.page .back{display:inline-block;margin-bottom:12px;color:var(--muted);text-decoration:none}
+.page h1{margin:4px 0 8px 0}
+.muted{color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:12px}
+.figure{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.03);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.card-figure img{max-width:100%;max-height:380px;border-radius:10px;box-shadow:inset 0 -20px 40px rgba(0,0,0,0.25);transition:transform .5s ease}
+.figure:hover img{transform:scale(1.03)}
+.figure figcaption{color:var(--muted);font-size:13px;margin-top:10px;text-align:center}
+
+.panel{margin-top:18px;padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);border:1px solid rgba(255,255,255,0.03)}
+.data-table{width:100%;border-collapse:collapse;margin-top:8px}
+.data-table th,.data-table td{padding:8px;border-bottom:1px solid rgba(255,255,255,0.03);font-size:13px;color:#dce9ff}
+.data-table th{color:var(--muted);text-align:left}
+
+.card .row{display:flex;gap:8px;align-items:center;margin-top:8px}
+input[type="number"]{padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);color:#fff}
+button{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;padding:9px 12px;border-radius:10px;color:#081027;cursor:pointer;font-weight:600;box-shadow:0 6px 18px rgba(124,92,255,0.12)}
+button:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,0.5)}
+
+.result{margin-top:12px;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02)}
+.example{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.007));padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.02);color:#eaffff}
+
+.footer-note{margin-top:18px;color:var(--muted);font-size:12px;text-align:center}
+
+@media(max-width:720px){
+  .site-header{flex-direction:column;align-items:flex-start}
+  .nav{flex-wrap:wrap}
+  .cards{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+  .grid{grid-template-columns:1fr}
+}

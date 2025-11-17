@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Task 3 — Unsupervised</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="page">
+    <a class="back" href="index.html">← Back</a>
+    <h1>Task 3 — Unsupervised: Anomalies & Clustering</h1>
+    <p class="muted">Anomaly detection using IsolationForest and clustering of daily profiles.</p>
+
+    <section class="grid">
+      <div id="anom-figure" class="figure card-figure">Loading anomalies...</div>
+      <div id="cluster-figure" class="figure card-figure">Loading cluster profiles...</div>
+    </section>
+
+    <section class="panel">
+      <h2>Daily cluster sample</h2>
+      <div id="cluster-table">Loading cluster table...</div>
+    </section>
+
+    <footer><small class="muted">Clustering results saved under <code>outputs/tables/daily_profile_clusters.csv</code>.</small></footer>
+  </div>
+
+<script src="common.js"></script>
+<script>
+const ANOM_IMG = '../outputs/figures/anomalies_isolationforest.png';
+const CLUST_IMG = '../outputs/figures/daily_profiles_clusters.png';
+const CLUST_CSV = '../outputs/tables/daily_profile_clusters.csv';
+
+loadFigureInto('anom-figure', ANOM_IMG, 'Anomalies detected (IsolationForest)');
+loadFigureInto('cluster-figure', CLUST_IMG, 'Average daily profiles by cluster');
+loadCSVIntoTable(CLUST_CSV, 'cluster-table');
+</script>
+</body>
+</html>
